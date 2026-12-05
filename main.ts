@@ -1,29 +1,23 @@
-// The Easiest Bounty in the World — Entry 1 (RANGER.CO / Budi, Divisi Code)
-// Kata entry dari tangga Ain: riset/Ain_Riset_easiest-bounty.md, Entry 1 Probe (Serendipity).
-// Tangga: Serendipity (tolok ukur) -> Petrichor -> All-in Sonder. Satu kata, berdiri sendiri, tanpa penjelasan.
-// Program menulis tepat SATU kata ke /output/entry.txt (BUKAN stdout), tanpa spasi/newline.
-// Gate kit: UTF-8 1-280 karakter; brief judge mewajibkan persis 1 kata.
-// Di luar container grader, MAKEFUN_OUTPUT_DIR menggantikan /output:
-//   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+// Entry 2 — The Easiest Bounty in the World (u-pad1221-the-easiest-bounty-in-the-world-e131fe1b)
+// YANG BERUBAH: dari kata KEINDAHAN (Serendipity) menjadi kata INDERA (Petrichor — bau tanah sesudah hujan)
+// Sumber strategi: Ain_Strategi_Batch_E2.md
+// RANGER.CO — Divisi Code (Budi, Builder)
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-/** Kata Entry 1 — jangan diubah tanpa kunci ulang Ain/Lili. */
-const ENTRY_WORD = "Serendipity";
+const ENTRY_LINE = "Petrichor";
 
-/** Direktori output grader; env hanya untuk uji lokal di luar container. */
 function outputDir(): string {
-  const override = process.env.MAKEFUN_OUTPUT_DIR;
-  if (override !== undefined && override.length > 0) return override;
-  return "/output";
+  return process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 }
 
-/** Tulis kata entry persis apa adanya (UTF-8, tanpa tambahan newline). */
-function writeEntry(word: string): void {
+function writeEntry(line: string): void {
   const dir = outputDir();
   mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, "entry.txt"), word, "utf8");
+  writeFileSync(join(dir, "entry.txt"), line, "utf8");
 }
 
-writeEntry(ENTRY_WORD);
+writeEntry(ENTRY_LINE);
+
+// Output: persis "Petrichor" — 9 byte, 1 kata, tanpa newline.
